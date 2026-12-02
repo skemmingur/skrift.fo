@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skriva.fo - Touch Typing</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #38bdf8;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    min-width: 120px;
+    text-align: center;
+}
+
+#text {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    line-height: 2;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.correct {
+    color: #22c55e;
+}
+
+.wrong {
+    color: #ef4444;
+}
+
+.current {
+    background: white;
+    color: black;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    font-size: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⌨️ Skriva.fo</h1>
+
+<div class="stats">
+    <div class="card">
+        <h3>WPM</h3>
+        <div id="wpm">0</div>
+    </div>
+
+    <div class="card">
+        <h3>Nevleiki</h3>
+        <div id="accuracy">100%</div>
+    </div>
+
+    <div class="card">
+        <h3>Tíð</h3>
+        <div id="time">0s</div>
+    </div>
+</div>
+
+<div id="text"></div>
+
+<textarea id="input"
+placeholder="Byrja at skriva her..."></textarea>
+
+<br>
+
+<button onclick="restart()">Nýggj venjing</button>
+
+</div>
+
+<script>
+
+const texts = [
+"føroyar eru eitt vakurt oyggjaland í norðuratlantshavi",
+"eg gangi í skúla og læri føroyskt hvørja viku",
+"blindskrift ger teg skjótari at skriva á teldu",
+"tað er týdningarmikið at venja báðar hendur",
+"ein góður skrivari hyggur ikki niður á knappaborðið",
+"veðrið í dag er kalt men vakurt",
+"føroyskt hevur bókstavirnar æ ø og å",
+"næmingar kunnu betra seg hvønn dag við venjing"
+];
+
+let startTime = null;
+let currentText = "";
+
+const textDiv = document.getElementById('text');
+const input = document.getElementById('input');
+
+function loadText() {
+    currentText =
+      texts[Math.floor(Math.random() * texts.length)];
+
+    displayText();
+}
+
+function displayText() {
+    textDiv.innerHTML = currentText
+      .split('')
+      .map(char => `<span>${char}</span>`)
+      .join('');
+}
+
+function restart() {
+    input.value = "";
+    startTime = null;
+    document.getElementById("wpm").innerText = 0;
+    document.getElementById("accuracy").innerText = "100%";
+    document.getElementById("time").innerText = "0s";
+    loadText();
+}
+
+input.addEventListener("input", () => {
+
+    if (!startTime) {
+        startTime = new Date();
+    }
+
+    const chars = textDiv.querySelectorAll("span");
+
+    let correct = 0;
+
+    chars.forEach((char, index) => {
+
+        const typed = input.value[index];
+
+        char.classList.remove(
+          "correct",
+          "wrong",
+          "current"
+        );
+
+        if (typed == null) {
+            if (index === input.value.length) {
+                char.classList.add("current");
+            }
+        }
+
+        else if (typed === char.innerText) {
+            char.classList.add("correct");
+            correct++;
+        }
+
+        else {
+            char.classList.add("wrong");
+        }
+
+    });
+
+    const accuracy =
+      input.value.length === 0
+      ? 100
+      : Math.round(
+         (correct/input.value.length)*100
+        );
+
+    document.getElementById("accuracy")
+       .innerText = accuracy + "%";
+
+    const time =
+      (new Date() - startTime) / 1000;
+
+    document.getElementById("time")
+       .innerText = Math.round(time) + "s";
+
+    const wpm =
+      Math.round(
+      (correct/5)/(time/60)
+      );
+
+    if (isFinite(wpm))
+      document.getElementById("wpm")
+      .innerText = wpm;
+
+});
+
+loadText();
+
+</script>
+
+</body>
+</html>
