@@ -285,3 +285,270 @@ Byrjan
 </div>
 
 <script>
+const levels = [
+
+{
+name:"Level 1",
+badge:"Byrjan",
+text:"Eg eiti Anna."
+},
+
+{
+name:"Level 2",
+badge:"Nýbyrjari",
+text:"Eg gangi í skúla í Føroyum."
+},
+
+{
+name:"Level 3",
+badge:"Nýbyrjari",
+text:"Í dag er gott veður og sólin skínur."
+},
+
+{
+name:"Level 4",
+badge:"Lærlingur",
+text:"Vit spæla fótbólt á vøllinum eftir skúlatíð."
+},
+
+{
+name:"Level 5",
+badge:"Lærlingur",
+text:"Mamma bakaði eina góða køku til føðingardagin."
+},
+
+{
+name:"Level 6",
+badge:"Vandin",
+text:"Eg fari ein túr oman á keiina saman við vinum."
+},
+
+{
+name:"Level 7",
+badge:"Vandin",
+text:"Føroyska málið hevur fleiri serstakar bókstavir."
+},
+
+{
+name:"Level 8",
+badge:"Vaksandi",
+text:"Næmingarnir arbeiða miðvíst við uppgávuni í flokkinum."
+},
+
+{
+name:"Level 9",
+badge:"Vaksandi",
+text:"Lærarin greiddi væl frá hvørji uppgávu og hvørjum máli."
+},
+
+{
+name:"Level 10",
+badge:"Vaksandi",
+text:"Tá tú venur blindskrift regluliga, gerst tú skjótari."
+},
+
+{
+name:"Level 11",
+badge:"Dugnaligur",
+text:"Talgild amboð kunnu styrkja læringina hjá næmingum."
+},
+
+{
+name:"Level 12",
+badge:"Dugnaligur",
+text:"Í Føroyum eru nógv høg fjøll og vakrir firðir."
+},
+
+{
+name:"Level 13",
+badge:"Royndur",
+text:"Ein góður innsláttur krevur bæði neyvleika og ferð."
+},
+
+{
+name:"Level 14",
+badge:"Royndur",
+text:"Gransking vísir at venjing gevur varandi menning."
+},
+
+{
+name:"Level 15",
+badge:"Royndur",
+text:"Teldan skrásetur bæði ferðina og neyvleikan hjá brúkaranum."
+},
+
+{
+name:"Level 16",
+badge:"Meistari",
+text:"Samfelagið broytist støðugt í takt við tøkniligu menningina."
+},
+
+{
+name:"Level 17",
+badge:"Meistari",
+text:"Førleikarnir í blindskrift kunnu spara nógv arbeiði hvønn dag."
+},
+
+{
+name:"Level 18",
+badge:"Meistari",
+text:"Neyv samskifti er ein fortreyt fyri góðum samstarvi."
+},
+
+{
+name:"Level 19",
+badge:"Sérfrøðingur",
+text:"Vit mugu altíð meta um upplýsingar á álítandi grundarlagi."
+},
+
+{
+name:"Level 20",
+badge:"Skriftkongur",
+text:"Vitan, venjing og áhaldni eru lykilin til framgongd og menning."
+}
+
+];
+
+let currentLevel =
+Number(
+localStorage.getItem("currentLevel")
+) || 1;
+
+let unlockedLevel =
+Number(
+localStorage.getItem("unlockedLevel")
+) || 1;
+
+let testStarted = false;
+let mistakes = 0;
+let totalTyped = 0;
+let timer = 60;
+let interval;
+
+function buildLevels(){
+
+const bar =
+document.getElementById("levelBar");
+
+bar.innerHTML="";
+
+levels.forEach((level,index)=>{
+
+const btn =
+document.createElement("button");
+
+btn.textContent =
+index + 1;
+
+btn.className =
+"level-btn";
+
+if(index + 1 === currentLevel){
+btn.classList.add("active");
+}
+
+if(index + 1 > unlockedLevel){
+
+btn.classList.add("locked");
+
+}else{
+
+btn.onclick=()=>{
+loadLevel(index+1);
+};
+
+}
+
+bar.appendChild(btn);
+
+});
+
+}
+
+function loadLevel(level){
+
+currentLevel = level;
+
+document
+.getElementById("typingInput")
+.value="";
+
+document
+.getElementById("textDisplay")
+.textContent =
+levels[level-1].text;
+
+document
+.getElementById("badge")
+.textContent =
+levels[level-1].badge;
+
+mistakes = 0;
+totalTyped = 0;
+
+document
+.getElementById("mistakes")
+.textContent = 0;
+
+document
+.getElementById("wpm")
+.textContent = 0;
+
+document
+.getElementById("accuracy")
+.textContent = "100%";
+
+timer = 60;
+
+document
+.getElementById("timer")
+.textContent = timer;
+
+clearInterval(interval);
+
+testStarted=false;
+
+buildLevels();
+
+updateProgress();
+
+}
+
+function updateProgress(){
+
+const percent =
+(currentLevel / 20) * 100;
+
+document
+.getElementById("progressFill")
+.style.width =
+percent + "%";
+
+document
+.getElementById("progressText")
+.textContent =
+"Level " +
+currentLevel +
+" av 20";
+
+}
+
+function startTimer(){
+
+interval =
+setInterval(()=>{
+
+timer--;
+
+document
+.getElementById("timer")
+.textContent =
+timer;
+
+if(timer<=0){
+finishLevel();
+}
+
+},1000);
+
+}
