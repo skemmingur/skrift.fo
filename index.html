@@ -43,7 +43,31 @@ body{
 .subtitle{
     text-align:center;
     color:#999;
-    margin-bottom:30px;
+    margin-bottom:30px;<div class="logo">SKRIFT</div>
+<div class="subtitle">Føroysk blindskrift og skrivitøkni</div>
+
+<div class="card">
+
+<h3>📈 Framstig</h3>
+
+<div class="progress-bar">
+<div id="progressFill" class="progress-fill"></div>
+</div>
+
+<p id="progressText">
+0 av 20 levelum
+</p>
+
+<p>
+🏅 Medalja:
+<span id="medalDisplay">
+Onki enn
+</span>
+</p>
+
+</div>
+
+<div class="controls">
 }
 
 .controls{
@@ -152,7 +176,23 @@ button.active{
 .personal{
     grid-template-columns:1fr;
 }
+}.progress-bar{
+height:20px;
+background:#111;
+border-radius:20px;
+overflow:hidden;
+margin:10px 0;
 }
+
+.progress-fill{
+height:100%;
+width:0%;
+background:linear-gradient(
+90deg,
+#22c55e,
+#f59e0b
+);
+}.progress-bar og .progress-fill
 </style>
 </head>
 <body>
