@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SKRIFT.FO</title>
+<title>SKRIFT</title>
 
 <style>
-:root {
+:root{
     --bg:#1a1b26;
     --card:#222433;
     --text:#d6d6d6;
@@ -23,7 +23,7 @@ body{
     margin:0;
     background:var(--bg);
     color:var(--text);
-    font-family:Segoe UI, sans-serif;
+    font-family:Segoe UI,sans-serif;
 }
 
 .container{
@@ -37,50 +37,25 @@ body{
     font-size:3rem;
     font-weight:bold;
     color:var(--accent);
-    letter-spacing:3px;
 }
 
 .subtitle{
     text-align:center;
     color:#999;
-    margin-bottom:30px;<div class="logo">SKRIFT</div>
-<div class="subtitle">Føroysk blindskrift og skrivitøkni</div>
-
-<div class="card">
-
-<h3>📈 Framstig</h3>
-
-<div class="progress-bar">
-<div id="progressFill" class="progress-fill"></div>
-</div>
-
-<p id="progressText">
-0 av 20 levelum
-</p>
-
-<p>
-🏅 Medalja:
-<span id="medalDisplay">
-Onki enn
-</span>
-</p>
-
-</div>
-
-<div class="controls">
+    margin-bottom:30px;
 }
 
 .controls{
     display:flex;
     justify-content:center;
-    flex-wrap:wrap;
     gap:10px;
+    flex-wrap:wrap;
 }
 
 button{
     background:#2e3145;
-    border:none;
     color:white;
+    border:none;
     padding:10px 16px;
     border-radius:20px;
     cursor:pointer;
@@ -89,7 +64,6 @@ button{
 button.active{
     background:var(--accent);
     color:black;
-    font-weight:bold;
 }
 
 .stats{
@@ -108,12 +82,12 @@ button.active{
 
 .stat-value{
     font-size:2rem;
-    font-weight:bold;
     color:var(--accent);
+    font-weight:bold;
 }
 
 .text-area{
-    line-height:2.2;
+    line-height:2;
     font-size:2rem;
     min-height:160px;
     background:var(--card);
@@ -121,338 +95,4 @@ button.active{
     border-radius:20px;
 }
 
-.correct{
-    color:var(--good);
-}
-
-.wrong{
-    color:var(--bad);
-}
-
-.current{
-    background:var(--accent);
-    color:black;
-    border-radius:3px;
-}
-
-#typingInput{
-    width:100%;
-    margin-top:20px;
-    padding:16px;
-    font-size:1.4rem;
-    border:none;
-    border-radius:15px;
-    background:#111;
-    color:white;
-}
-
-.personal{
-    margin-top:40px;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-}
-
-.card{
-    background:var(--card);
-    border-radius:15px;
-    padding:20px;
-}
-
-.card h3{
-    margin-top:0;
-}
-
-@media(max-width:700px){
-
-.stats{
-    grid-template-columns:repeat(2,1fr);
-}
-
-.text-area{
-    font-size:1.4rem;
-}
-
-.personal{
-    grid-template-columns:1fr;
-}
-}.progress-bar{
-height:20px;
-background:#111;
-border-radius:20px;
-overflow:hidden;
-margin:10px 0;
-}
-
-.progress-fill{
-height:100%;
-width:0%;
-background:linear-gradient(
-90deg,
-#22c55e,
-#f59e0b
-);
-}.progress-bar og .progress-fill
-</style>
-</head>
-<body>
-
-<div class="container">
-
-<div class="logo">SKRIFT</div>
-<div class="subtitle">Føroysk blindskrift og skrivitøkni</div>
-
-<div class="controls">
-<button onclick="setTime(15)">15 sek</button>
-<button onclick="setTime(30)">30 sek</button>
-<button onclick="setTime(60)" class="active">60 sek</button>
-<button onclick="setTime(120)">120 sek</button>
-</div>
-
-<div class="stats">
-
-<div class="stat">
-<div>WPM</div>
-<div id="wpm" class="stat-value">0</div>
-</div>
-
-<div class="stat">
-<div>Neyvleiki</div>
-<div id="accuracy" class="stat-value">100%</div>
-</div>
-
-<div class="stat">
-<div>Mistøk</div>
-<div id="mistakes" class="stat-value">0</div>
-</div>
-
-<div class="stat">
-<div>Tíð</div>
-<div id="timer" class="stat-value">60</div>
-</div>
-
-</div>
-
-<div id="textDisplay" class="text-area"></div>
-
-<input
-id="typingInput"
-placeholder="Byrja at skriva..."
-autocomplete="off">
-
-<div class="personal">
-
-<div class="card">
-<h3>🏆 Persónligt met</h3>
-<p>Besta WPM: <span id="bestWpm">0</span></p>
-<p>Besta neyvleiki: <span id="bestAcc">0</span>%</p>
-</div>
-
-<div class="card">
-<h3>📈 Framstig</h3>
-<p>Venj regluliga fyri at gerast skjótari.</p>
-<p>Mál: 60+ WPM</p>
-</div>
-
-</div>
-
-</div>
-
-<script>
-
-const words = [
-"føroyar","skúli","børn","hús","sjógvur","fjall",
-"skriva","føroyskt","veður","bók","lærari",
-"næmingur","arbeiði","dagur","vinur",
-"samfelag","land","tíð","orð","søga",
-"talgilt","kunnleiki","frítíð","venjing",
-"kennist","skipan","telda","mál","sjónarmið"
-];
-
-let testTime = 60;
-let currentText = "";
-let started = false;
-let mistakes = 0;
-let totalTyped = 0;
-let timeLeft = testTime;
-let interval;
-
-function generateText(){
-
-let arr=[];
-
-for(let i=0;i<35;i++){
-arr.push(words[Math.floor(Math.random()*words.length)]);
-}
-
-currentText = arr.join(" ");
-renderText("");
-}
-
-function renderText(input){
-
-let html="";
-
-for(let i=0;i<currentText.length;i++){
-
-if(i < input.length){
-
-if(input[i] === currentText[i]){
-html += `<span class='correct'>${currentText[i]}</span>`;
-}
-else{
-html += `<span class='wrong'>${currentText[i]}</span>`;
-}
-}
-
-else if(i === input.length){
-html += `<span class='current'>${currentText[i]||""}</span>`;
-}
-
-else{
-html += currentText[i];
-}
-}
-
-document.getElementById("textDisplay").innerHTML = html;
-}
-
-function setTime(sec){
-
-testTime = sec;
-timeLeft = sec;
-
-document.getElementById("timer").textContent = sec;
-
-document
-.querySelectorAll("button")
-.forEach(btn=>btn.classList.remove("active"));
-
-event.target.classList.add("active");
-}
-
-function startTest(){
-
-started=true;
-
-interval=setInterval(()=>{
-
-timeLeft--;
-
-document.getElementById("timer").textContent=timeLeft;
-
-if(timeLeft<=0){
-finishTest();
-}
-
-},1000);
-
-}
-
-function finishTest(){
-
-clearInterval(interval);
-
-document
-.getElementById("typingInput")
-.disabled=true;
-
-const wpm =
-Math.round(
-(totalTyped/5)/(testTime/60)
-);
-
-const accuracy =
-Math.max(
-0,
-Math.round(
-((totalTyped-mistakes)/Math.max(totalTyped,1))*100
-)
-);
-
-saveRecords(wpm,accuracy);
-
-alert(
-"Roynd liðug\n\n" +
-"WPM: " + wpm +
-"\nNeyvleiki: " + accuracy + "%"
-);
-}
-
-function saveRecords(wpm,accuracy){
-
-let bestWpm =
-localStorage.getItem("bestWpm") || 0;
-
-let bestAcc =
-localStorage.getItem("bestAcc") || 0;
-
-if(wpm > bestWpm){
-localStorage.setItem("bestWpm",wpm);
-}
-
-if(accuracy > bestAcc){
-localStorage.setItem("bestAcc",accuracy);
-}
-
-loadRecords();
-}
-
-function loadRecords(){
-
-document.getElementById("bestWpm")
-.textContent =
-localStorage.getItem("bestWpm") || 0;
-
-document.getElementById("bestAcc")
-.textContent =
-localStorage.getItem("bestAcc") || 0;
-}
-
-document
-.getElementById("typingInput")
-.addEventListener("input",(e)=>{
-
-if(!started){
-startTest();
-}
-
-let value=e.target.value;
-
-mistakes=0;
-
-for(let i=0;i<value.length;i++){
-
-if(value[i]!==currentText[i]){
-mistakes++;
-}
-}
-
-totalTyped=value.length;
-
-let accuracy =
-Math.max(0,
-Math.round(
-((totalTyped-mistakes)/Math.max(totalTyped,1))*100
-));
-
-let wpm=
-Math.round(
-(totalTyped/5) /
-((testTime-timeLeft+1)/60)
-);
-
-document.getElementById("wpm").textContent=wpm;
-document.getElementById("accuracy").textContent=accuracy+"%";
-document.getElementById("mistakes").textContent=mistakes;
-
-renderText(value);
-});
-
-generateText();
-loadRecords();
-
-</script>
-
-</body>
-</html>
+.
