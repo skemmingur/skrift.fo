@@ -6,23 +6,10 @@
 <title>SKRIFT</title>
 
 <style>
-:root{
-    --bg:#1a1b26;
-    --card:#222433;
-    --text:#d6d6d6;
-    --accent:#f59e0b;
-    --good:#22c55e;
-    --bad:#ef4444;
-}
-
-*{
-    box-sizing:border-box;
-}
-
 body{
     margin:0;
-    background:var(--bg);
-    color:var(--text);
+    background:#1a1b26;
+    color:white;
     font-family:Segoe UI,sans-serif;
 }
 
@@ -35,64 +22,73 @@ body{
 .logo{
     text-align:center;
     font-size:3rem;
+    color:#f59e0b;
     font-weight:bold;
-    color:var(--accent);
 }
 
 .subtitle{
     text-align:center;
-    color:#999;
+    color:#aaa;
     margin-bottom:30px;
 }
 
-.controls{
-    display:flex;
-    justify-content:center;
-    gap:10px;
-    flex-wrap:wrap;
-}
-
-button{
-    background:#2e3145;
-    color:white;
-    border:none;
-    padding:10px 16px;
-    border-radius:20px;
-    cursor:pointer;
-}
-
-button.active{
-    background:var(--accent);
-    color:black;
-}
-
-.stats{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-    margin:30px 0;
-}
-
-.stat{
-    background:var(--card);
-    padding:15px;
+.card{
+    background:#222433;
+    padding:20px;
     border-radius:15px;
-    text-align:center;
+    margin-bottom:20px;
 }
 
-.stat-value{
-    font-size:2rem;
-    color:var(--accent);
-    font-weight:bold;
-}
-
-.text-area{
-    line-height:2;
-    font-size:2rem;
-    min-height:160px;
-    background:var(--card);
-    padding:30px;
+.progress-bar{
+    height:20px;
+    background:#111;
     border-radius:20px;
+    overflow:hidden;
 }
 
-.
+.progress-fill{
+    background:#22c55e;
+    height:100%;
+    width:15%;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    font-size:1.2rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">SKRIFT</div>
+
+<div class="subtitle">
+Føroysk blindskrift og skrivitøkni
+</div>
+
+<div class="card">
+<h3>📈 Framstig</h3>
+
+<div class="progress-bar">
+<div class="progress-fill"></div>
+</div>
+
+<p>3 av 20 levelum lokin</p>
+</div>
+
+<div class="card">
+<h3>⌨️ Skriva her</h3>
+
+<input placeholder="Byrja at skriva...">
+</div>
+
+</div>
+
+</body>
+</html>
