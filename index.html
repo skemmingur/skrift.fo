@@ -552,3 +552,181 @@ finishLevel();
 },1000);
 
 }
+function finishLevel(){
+
+clearInterval(interval);
+
+const wpm =
+Math.round(
+(totalTyped/5)/(60/60)
+);
+
+const accuracy =
+Math.round(
+((totalTyped-mistakes)/
+Math.max(totalTyped,1))*100
+);
+
+document.getElementById("wpm").textContent = wpm;
+document.getElementById("accuracy").textContent = accuracy + "%";
+
+saveRecords(wpm,accuracy);
+
+if(
+accuracy >= 90 &&
+wpm >= 15 &&
+currentLevel < 20
+){
+
+if(currentLevel >= unlockedLevel){
+
+unlockedLevel = currentLevel + 1;
+
+localStorage.setItem(
+"unlockedLevel",
+unlockedLevel
+);
+
+}
+
+alert(
+"🎉 Gott arbeiði!\n\n" +
+"Level " + currentLevel +
+" lokið.\n" +
+"Næsta level er nú upplæst."
+);
+
+}
+
+else{
+
+alert(
+"📚 Royn aftur.\n\n" +
+"Tú skalt hava:\n" +
+"90% neyvleika\n" +
+"og minst 15 WPM."
+);
+
+}
+
+buildLevels();
+
+}
+
+function saveRecords(wpm,accuracy){
+
+let bestWpm =
+Number(
+localStorage.getItem("bestWpm")
+) || 0;
+
+let bestAcc =
+Number(
+localStorage.getItem("bestAcc")
+) || 0;
+
+if(wpm > bestWpm){
+
+localStorage.setItem(
+"bestWpm",
+wpm
+);
+
+}
+
+if(accuracy > bestAcc){
+
+localStorage.setItem(
+"bestAcc",
+accuracy
+);
+
+}
+
+loadRecords();
+
+}
+
+function loadRecords(){
+
+document.getElementById(
+"bestWpm"
+).textContent =
+localStorage.getItem(
+"bestWpm"
+) || 0;
+
+document.getElementById(
+"bestAcc"
+).textContent =
+localStorage.getItem(
+"bestAcc"
+) || 0;
+
+}
+
+function renderText(input){
+
+const target =
+levels[currentLevel-1].text;
+
+let html = "";
+
+for(
+let i = 0;
+i < target.length;
+i++
+){
+
+if(i < input.length){
+
+if(
+input[i] === target[i]
+){
+
+html +=
+"<span class='correct'>" +
+target[i] +
+"</span>";
+
+}else{
+
+html +=
+"<span class='wrong'>" +
+target[i] +
+"</span>";
+
+}
+
+}
+
+else if(
+i === input.length
+){
+
+html +=
+"<span class='current'>" +
+target[i] +
+"</span>";
+
+}
+
+else{
+
+html += target[i];
+
+}
+
+}
+
+document.getElementById(
+"textDisplay"
+).innerHTML = html;
+
+}
+
+document
+.getElementById(
+"typingInput"
+)
+.addEventListener
